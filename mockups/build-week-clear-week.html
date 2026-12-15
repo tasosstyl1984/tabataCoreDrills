@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Build my week — clearer week and new questions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    /* App colors: Material 3 ColorScheme.fromSeed(#1E88E5), lib/main.dart.
+       Difficulty hues: kPlanDifficultyRankColors, plan_difficulty_sheet.dart. */
+    :root {
+      --bg: #f8f9ff;
+      --bg-glow: #d3e4ff;
+      --surface: #f2f3fa;            /* surfaceContainerLow (sheet) */
+      --surface-high: #e1e2e8;       /* surfaceContainerHighest */
+      --surface-mid: #e7e8ee;        /* surfaceContainerHigh */
+      --text: #191c20;
+      --muted: #43474e;
+      --outline: #73777f;
+      --line: #c3c6cf;
+      --primary: #39608f;
+      --on-primary: #ffffff;
+      --primary-soft: #d3e4ff;
+      --on-primary-soft: #1d4875;
+      --tonal: #d7e3f8;
+      --on-tonal: #3c4858;
+      --error: #ba1a1a;
+      --phone: #d8dae0;
+      --shadow: 0 10px 28px rgba(25, 28, 32, 0.08);
+      --r1: #6f8f6a; --r2: #4f93b5; --r3: #c4962a; --r4: #d46a32; --r5: #c4473e;
+    }
+    [data-theme="dark"] {
+      --bg: #111418;
+      --bg-glow: #1d4875;
+      --surface: #191c20;
+      --surface-high: #32353a;
+      --surface-mid: #272a2f;
+      --text: #e1e2e8;
+      --muted: #c3c6cf;
+      --outline: #8d9199;
+      --line: #43474e;
+      --primary: #a3c9fe;
+      --on-primary: #00315b;
+      --primary-soft: #1d4875;
+      --on-primary-soft: #d3e4ff;
+      --tonal: #3c4858;
+      --on-tonal: #d7e3f8;
+      --error: #ffb4ab;
+      --phone: #0c0e13;
+      --shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Roboto, "Segoe UI", system-ui, sans-serif;
+      color: var(--text);
+      background: radial-gradient(900px 420px at 8% -10%, var(--bg-glow) 0%, transparent 55%), var(--bg);
+      line-height: 1.45;
+    }
+    header.page {
+      max-width: 1320px; margin: 0 auto; padding: 28px 24px 4px;
+      display: flex; justify-content: space-between; align-items: flex-end; gap: 16px;
+    }
+    h1 { margin: 0 0 6px; font-size: 28px; letter-spacing: -0.02em; }
+    .lede { margin: 0; max-width: 760px; color: var(--muted); }
+    button { font: inherit; cursor: pointer; color: inherit; }
+    button.theme {
+      border: 1px solid var(--outline); background: transparent; color: var(--primary);
+      border-radius: 999px; padding: 8px 16px; font-weight: 500; white-space: nowrap;
+    }
+    main {
+      max-width: 1320px; margin: 0 auto; padding: 16px 24px 24px;
+      display: flex; flex-wrap: wrap; gap: 28px; justify-content: center; align-items: flex-start;
+    }
+    .col { width: 400px; max-width: 100%; }
+    .col h2 { margin: 0 0 4px; font-size: 18px; }
+    .col .why { margin: 0 0 12px; color: var(--muted); font-size: 14px; min-height: 60px; }
+    .phone {
+      background: var(--phone); border-radius: 28px; padding: 40px 0 0;
+      box-shadow: var(--shadow); overflow: hidden;
+    }
+    .sheet {
+      background: var(--surface); border-radius: 28px 28px 0 0; height: 760px;
+      display: flex; flex-direction: column; overflow: hidden;
+    }
+    .body { flex: 1; overflow: auto; padding: 8px 16px; }
+    .body::before {
+      content: ""; display: block; width: 36px; height: 4px; margin: 0 auto 12px;
+      border-radius: 2px; background: var(--muted); opacity: 0.4;
+    }
+    .foot { padding: 8px 16px 16px; display: flex; gap: 8px; align-items: center; }
+    .title { margin: 0; font-size: 22px; line-height: 28px; font-weight: 900; }
+    .small { color: var(--muted); font-size: 12px; font-weight: 600; }
+    .section { margin: 16px 0 8px; display: flex; align-items: baseline; justify-content: space-between; }
+    .section b { font-size: 14px; font-weight: 900; }
+
+    /* M3 buttons */
+    .btn { border-radius: 999px; min-height: 40px; padding: 10px 24px; font-size: 14px; font-weight: 500; letter-spacing: .1px; border: 0; }
+    .btn.filled { background: var(--primary); color: var(--on-primary); }
+    .btn.tonal { background: var(--tonal); color: var(--on-tonal); }
+    .btn.outlined { background: transparent; border: 1px solid var(--outline); color: var(--primary); }
+    .btn.text { background: transparent; color: var(--primary); padding: 10px 12px; }
+    .btn.danger { background: transparent; border: 1px solid var(--error); color: var(--error); }
+    .btn.wide { width: 100%; min-height: 48px; }
+    .btn:disabled { opacity: .38; cursor: default; }
+    .grow { flex: 1; }
+
+    /* Answers card (idea 1) */
+    .answers {
+      display: flex; align-items: center; gap: 12px; width: 100%; text-align: left;
+      margin-top: 12px; padding: 12px 12px 12px 16px; border: 0; border-radius: 16px;
+      background: var(--tonal); color: var(--on-tonal);
+    }
+    .answers .k { display: block; font-size: 12px; font-weight: 700; opacity: .85; }
+    .answers .v { display: block; font-size: 15px; font-weight: 800; }
+    .answers .edit {
+      flex: none; display: inline-flex; align-items: center; gap: 6px;
+      border-radius: 999px; padding: 8px 14px; background: var(--primary); color: var(--on-primary);
+      font-size: 14px; font-weight: 500;
+    }
+    .answers svg, .chip svg { width: 18px; height: 18px; }
+
+    /* Answer chips (idea 2) */
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .chip {
+      display: inline-flex; align-items: center; gap: 6px; min-height: 36px;
+      border: 1px solid var(--outline); border-radius: 8px; background: transparent;
+      padding: 6px 12px; font-size: 14px; font-weight: 500; color: var(--text);
+    }
+    .chip .lbl { color: var(--muted); font-weight: 500; }
+    .chip.edit { border: 0; background: var(--primary-soft); color: var(--on-primary-soft); }
+
+    /* Day rows */
+    .day {
+      display: flex; align-items: center; gap: 12px; width: 100%; text-align: left;
+      border: 0; border-radius: 16px; background: var(--surface-high); padding: 10px 12px; margin-bottom: 8px;
+      color: var(--text);
+    }
+    .day.open { background: var(--primary-soft); color: var(--on-primary-soft); box-shadow: inset 0 0 0 2px var(--primary); }
+    .day .dname {
+      flex: none; width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center;
+      background: var(--primary); color: var(--on-primary); font-weight: 800; font-size: 14px;
+    }
+    .day .info { flex: 1; min-width: 0; }
+    .day .plan { display: block; font-size: 16px; font-weight: 800; line-height: 1.25; }
+    .day .meta { display: block; margin-top: 2px; font-size: 12px; font-weight: 600; color: var(--muted); }
+    .day.open .meta { color: var(--on-primary-soft); }
+    .pick {
+      display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px;
+      background: var(--tonal); color: var(--on-tonal); font-size: 11px; font-weight: 700; vertical-align: 2px;
+    }
+    .rest {
+      display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; margin-bottom: 8px;
+      padding: 4px 4px 4px 12px; border-radius: 16px; border: 1px dashed var(--line); background: transparent; color: var(--muted);
+    }
+    .rest .dname { width: 48px; font-weight: 800; font-size: 14px; text-align: center; }
+    .rest .grow { font-size: 14px; font-weight: 600; }
+    .rest .add { color: var(--primary); font-weight: 500; font-size: 14px; padding: 8px 12px; }
+
+    /* Difficulty badge, as PlanDifficultyBadge */
+    .badge {
+      flex: none; padding: 5px 8px; border-radius: 10px; text-align: center;
+      color: var(--text); font-size: 11px; font-weight: 800; line-height: 1.1;
+    }
+    .bars { display: flex; gap: 2px; width: 40px; margin-top: 4px; }
+    .bars i { flex: 1; height: 3px; border-radius: 99px; background: var(--line); }
+
+    /* Open-day panel */
+    .panel { margin: -2px 0 12px; padding: 12px; border-radius: 16px; background: var(--surface-mid); }
+    .panel h4 { margin: 0 0 8px; font-size: 14px; font-weight: 900; }
+    .panel .btn { display: block; width: 100%; min-height: 48px; margin-bottom: 8px; }
+    .panel .opt { display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left; padding: 8px 8px 8px 20px; }
+    .panel .opt span { font-weight: 500; }
+
+    /* Strip (idea 2) */
+    .strip { display: flex; gap: 4px; margin-top: 14px; }
+    .pill {
+      flex: 1; min-width: 0; min-height: 52px; border: 0; border-radius: 16px;
+      background: var(--surface-high); color: var(--muted); padding: 6px 0;
+    }
+    .pill strong { display: block; font-size: 13px; font-weight: 800; }
+    .pill em { display: block; font-style: normal; font-size: 14px; font-weight: 700; line-height: 1; }
+    .pill.on { background: var(--primary); color: var(--on-primary); }
+    .pill.open { background: var(--primary-soft); color: var(--on-primary-soft); box-shadow: inset 0 0 0 2px var(--primary); }
+
+    /* Questions */
+    .kicker { margin: 0; color: var(--muted); font-size: 11px; font-weight: 500; letter-spacing: .5px; }
+    .progress { display: flex; gap: 6px; margin: 6px 0 16px; }
+    .progress i { flex: 1; height: 4px; border-radius: 2px; background: var(--surface-high); }
+    .progress i.on { background: var(--primary); }
+    .q-hint { margin: 4px 0 12px; color: var(--muted); font-size: 12px; font-weight: 600; }
+    .choice {
+      display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; margin-bottom: 8px;
+      text-align: left; border: 0; border-radius: 14px; background: var(--surface-high); padding: 10px 16px;
+      color: var(--text);
+    }
+    .choice[aria-pressed="true"] { background: var(--tonal); color: var(--on-tonal); box-shadow: inset 0 0 0 2px var(--primary); }
+    .choice .t { display: block; font-size: 16px; font-weight: 800; }
+    .choice .s { display: block; font-size: 12px; font-weight: 600; color: var(--muted); }
+    .choice[aria-pressed="true"] .s { color: var(--on-tonal); }
+    .check {
+      flex: none; margin-left: auto; width: 22px; height: 22px; border-radius: 6px;
+      border: 2px solid var(--outline); display: grid; place-items: center;
+    }
+    .choice[aria-pressed="true"] .check { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+    .check svg { width: 16px; height: 16px; display: none; }
+    .choice[aria-pressed="true"] .check svg { display: block; }
+    .few { display: inline-block; margin-left: 6px; font-size: 11px; font-weight: 700; color: var(--r4); }
+    .switch-row {
+      display: flex; align-items: center; gap: 12px; margin-top: 8px; padding: 12px 16px;
+      border-radius: 14px; background: var(--surface-mid);
+    }
+    .switch-row .grow b { display: block; font-size: 15px; }
+    .switch-row .grow span { font-size: 12px; font-weight: 600; color: var(--muted); }
+    .switch {
+      flex: none; width: 52px; height: 32px; border-radius: 999px; border: 2px solid var(--outline);
+      background: var(--surface-high); position: relative; padding: 0;
+    }
+    .switch::after {
+      content: ""; position: absolute; top: 6px; left: 6px; width: 16px; height: 16px; border-radius: 50%;
+      background: var(--outline); transition: all .15s ease;
+    }
+    .switch[aria-checked="true"] { background: var(--primary); border-color: var(--primary); }
+    .switch[aria-checked="true"]::after { left: 22px; top: 2px; width: 24px; height: 24px; background: var(--on-primary); }
+
+    /* Notes */
+    .notes { max-width: 1320px; margin: 0 auto; padding: 0 24px 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+    .note { background: var(--surface); border-radius: 16px; padding: 16px 18px; border: 1px solid var(--line); }
+    .note h3 { margin: 0 0 6px; font-size: 15px; }
+    .note p, .note li { margin: 0; color: var(--muted); font-size: 14px; }
+    .note ul { margin: 0; padding-left: 18px; }
+    .before {
+      font-family: Roboto, sans-serif; font-weight: 800; background: var(--surface-high);
+      padding: 2px 8px; border-radius: 6px; color: var(--text);
+    }
+  </style>
+</head>
+<body>
+  <header class="page">
+    <div>
+      <h1>Build my week — clearer week</h1>
+      <p class="lede">Today the week reads <span class="before">Mon KB · Wed KB · Fri KB</span> because it shows only the first word of each plan, and the answers link under the title is easy to miss. Two ideas for the week, and two new questions. Tap anything: days, answers, and choices all work.</p>
+    </div>
+    <button class="theme" id="theme" type="button">Dark</button>
+  </header>
+
+  <main>
+    <section class="col">
+      <h2>Idea 1 · The week as a list</h2>
+      <p class="why">Every day of the week is a row. Training days show the full plan name, length, equipment, and difficulty. Rest days are thin rows with + Add. Your answers sit in a clear card with an Edit button.</p>
+      <div class="phone"><div class="sheet" id="list"></div></div>
+    </section>
+
+    <section class="col">
+      <h2>Idea 2 · Strip plus workout cards</h2>
+      <p class="why">Keeps today's day strip on top for adding days. Below it, one card per workout with the full name. Each answer is its own chip, so tapping "~25 min" jumps straight to that question.</p>
+      <div class="phone"><div class="sheet" id="cards"></div></div>
+    </section>
+
+    <section class="col">
+      <h2>New questions · what you like</h2>
+      <p class="why">Two new questions after Target. First the kinds of exercise you enjoy, then the equipment you like. A switch decides whether the equipment is a preference or a strict "only these".</p>
+      <div class="phone"><div class="sheet" id="ask"></div></div>
+    </section>
+  </main>
+
+  <div class="notes">
+    <div class="note">
+      <h3>What changes on the week</h3>
+      <ul>
+        <li>Full plan names: "KB Complex" and "KB Boxing Complex" no longer both read "KB".</li>
+        <li>Each workout shows ~minutes, its main equipment, and the same difficulty badge as the plan list.</li>
+        <li>A total line: "3 workouts · ~70 min this week".</li>
+        <li>"Your pick" marks a plan you chose yourself, instead of the small dot.</li>
+      </ul>
+    </div>
+    <div class="note">
+      <h3>Changing the answers</h3>
+      <ul>
+        <li>Idea 1: one tonal card, "Your answers", with a filled Edit button.</li>
+        <li>Idea 2: one chip per answer plus "Edit all". Tap a chip to go straight to that question.</li>
+        <li>Either way, days and your picks stay when answers change.</li>
+      </ul>
+    </div>
+    <div class="note">
+      <h3>New questions, and what to check</h3>
+      <ul>
+        <li>"What do you enjoy?" uses the app's own exercise groups: Strength, Kettlebell, Combat, Core, Plyometrics, Conditioning.</li>
+        <li>Combat has only one exercise in the app today, so the mockup marks it "Few plans yet".</li>
+        <li>The equipment question replaces today's Any / Machines / No machines / Bodyweight question.</li>
+        <li>That makes 7 questions in all.</li>
+      </ul>
+    </div>
+  </div>
+
+  <script>
+    const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+    const DAYS_LONG = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+    const RANKS = { 1: "Easy", 2: "Steady", 3: "Solid", 4: "Hard", 5: "Peak" };
+    const PLANS = {
+      kbComplex: { name: "KB Complex", min: 24, gear: "Kettlebell", level: 3 },
+      kbBoxing: { name: "KB Boxing Complex", min: 28, gear: "Kettlebell · Combat", level: 4 },
+      coreHolds: { name: "Core Holds", min: 18, gear: "Bodyweight", level: 2 },
+      tabata: { name: "Tabata Classic", min: 20, gear: "Bodyweight", level: 3 },
+      rope: { name: "Rope Swing Mix", min: 22, gear: "Jump rope · Kettlebell", level: 3 },
+      lower: { name: "Lower Functional", min: 26, gear: "Bodyweight", level: 3 },
+      engine: { name: "Engine Conditioning", min: 30, gear: "Mixed", level: 4 },
+      arms: { name: "Dumbbell Arms", min: 20, gear: "Dumbbells", level: 2 },
+    };
+    const SUGGEST = ["rope", "tabata", "engine", "lower", "arms"];
+    const ICON_EDIT = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>';
+    const ICON_CHECK = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>';
+
+    function badge(level) {
+      const hue = "var(--r" + level + ")";
+      const bars = [1, 2, 3, 4, 5].map((s) => '<i style="' + (s <= level ? "background:" + hue : "") + '"></i>').join("");
+      return '<span class="badge" style="background:color-mix(in srgb,' + hue + ' 20%,transparent);border:1px solid color-mix(in srgb,' + hue + ' 45%,transparent)">' + RANKS[level] + '<span class="bars">' + bars + "</span></span>";
+    }
+
+    function freshWeek() {
+      return { week: { 0: "kbComplex", 2: "kbBoxing", 4: "coreHolds" }, mine: {}, open: null };
+    }
+    function totals(s) {
+      const ids = Object.values(s.week);
+      const min = ids.reduce((n, id) => n + PLANS[id].min, 0);
+      return ids.length ? ids.length + " workout" + (ids.length > 1 ? "s" : "") + " · ~" + min + " min this week" : "No workouts yet";
+    }
+    function dayPanel(s, day) {
+      const current = s.week[day];
+      const opts = [current].concat(SUGGEST.filter((id) => id !== current)).slice(0, 3);
+      return '<div class="panel"><h4>Change ' + DAYS_LONG[day] + "</h4>" +
+        opts.map((id) => '<button type="button" class="btn ' + (id === current ? "filled" : "tonal") + ' opt" data-act="use" data-id="' + id + '"><span>' + PLANS[id].name + " · ~" + PLANS[id].min + " min</span>" + badge(PLANS[id].level) + "</button>").join("") +
+        '<button type="button" class="btn outlined" data-act="choose">Choose a plan</button>' +
+        '<button type="button" class="btn danger" data-act="remove">Remove this day</button></div>';
+    }
+    function dayCard(s, day) {
+      const p = PLANS[s.week[day]];
+      const open = s.open === day ? " open" : "";
+      const mine = s.mine[day] ? '<span class="pick">Your pick</span>' : "";
+      return '<button type="button" class="day' + open + '" data-act="day" data-day="' + day + '"><span class="dname">' + DAYS[day] + '</span><span class="info"><span class="plan">' + p.name + mine + '</span><span class="meta">~' + p.min + " min · " + p.gear + "</span></span>" + badge(p.level) + "</button>" +
+        (s.open === day ? dayPanel(s, day) : "");
+    }
+    function weekActions(root, s, rerender) {
+      root.addEventListener("click", (e) => {
+        const b = e.target.closest("[data-act]");
+        if (!b) return;
+        const act = b.dataset.act;
+        if (act === "day") {
+          const d = Number(b.dataset.day);
+          if (s.week[d] == null) { s.week[d] = SUGGEST[d % SUGGEST.length]; s.open = d; }
+          else s.open = s.open === d ? null : d;
+        } else if (act === "use") { s.week[s.open] = b.dataset.id; s.mine[s.open] = true; s.open = null; }
+        else if (act === "choose") { s.week[s.open] = "arms"; s.mine[s.open] = true; s.open = null; }
+        else if (act === "remove") { delete s.week[s.open]; delete s.mine[s.open]; s.open = null; }
+        else if (act === "reset") { s.week = {}; s.mine = {}; s.open = null; }
+        else if (act === "edit") { b.blur(); alert("Opens the questions" + (b.dataset.q ? " at: " + b.dataset.q : "") + ". Days and your picks stay."); return; }
+        else if (act === "save") { b.textContent = "Week saved"; setTimeout(() => { b.textContent = "Use this week"; }, 900); return; }
+        rerender();
+      });
+    }
+    function foot(s) {
+      const any = Object.keys(s.week).length > 0;
+      return '<div class="foot"><button type="button" class="btn text" data-act="reset"' + (any ? "" : " disabled") + '>Reset</button><button type="button" class="btn filled grow" data-act="save"' + (any ? "" : " disabled") + ">Use this week</button></div>";
+    }
+
+    /* Idea 1 */
+    (function () {
+      const root = document.getElementById("list");
+      const s = freshWeek();
+      function render() {
+        const rows = DAYS.map((label, d) => s.week[d] != null
+          ? dayCard(s, d)
+          : '<button type="button" class="rest" data-act="day" data-day="' + d + '"><span class="dname">' + label + '</span><span class="grow">Rest</span><span class="add">+ Add</span></button>').join("");
+        root.innerHTML = '<div class="body"><h2 class="title">Build my week</h2>' +
+          '<button type="button" class="answers" data-act="edit"><span class="grow"><span class="k">Your answers</span><span class="v">Get fitter · Kettlebell, Combat · ~25 min</span></span><span class="edit">' + ICON_EDIT + "Edit</span></button>" +
+          '<div class="section"><b>This week</b><span class="small">' + totals(s) + "</span></div>" + rows + "</div>" + foot(s);
+      }
+      weekActions(root, s, render);
+      render();
+    })();
+
+    /* Idea 2 */
+    (function () {
+      const root = document.getElementById("cards");
+      const s = freshWeek();
+      function render() {
+        const strip = '<div class="strip">' + DAYS.map((label, d) => {
+          const on = s.week[d] != null;
+          const cls = s.open === d ? "pill open" : on ? "pill on" : "pill";
+          return '<button type="button" class="' + cls + '" data-act="day" data-day="' + d + '"><strong>' + label + "</strong>" + (on ? "" : "<em>+</em>") + "</button>";
+        }).join("") + "</div>";
+        const days = Object.keys(s.week).map(Number).sort((a, b) => a - b);
+        const cards = days.length ? days.map((d) => dayCard(s, d)).join("") : '<p class="small">Tap + on a day to add a workout.</p>';
+        const chip = (label, value, q) => '<button type="button" class="chip" data-act="edit" data-q="' + q + '"><span class="lbl">' + label + "</span>" + value + "</button>";
+        root.innerHTML = '<div class="body"><h2 class="title">Build my week</h2>' +
+          '<div class="chips">' + chip("Goal", "Get fitter", "Goal") + chip("Likes", "Kettlebell, Combat", "What you enjoy") + chip("Gear", "Kettlebell", "Equipment") + chip("Session", "~25 min", "Session") +
+          '<button type="button" class="chip edit" data-act="edit">' + ICON_EDIT + "Edit all</button></div>" +
+          strip + '<div class="section"><b>Your workouts</b><span class="small">' + totals(s) + "</span></div>" + cards + "</div>" + foot(s);
+      }
+      weekActions(root, s, render);
+      render();
+    })();
+
+    /* New questions */
+    (function () {
+      const root = document.getElementById("ask");
+      const state = {
+        q: 0,
+        likes: new Set(["kettlebell", "combat"]),
+        gear: new Set(["bodyweight", "kettlebell"]),
+        onlyGear: false,
+      };
+      const LIKES = [
+        ["strength", "Strength", "Squats, presses, rows"],
+        ["kettlebell", "Kettlebell", "Swings, cleans, snatches"],
+        ["combat", "Combat", "Punches and boxing moves", true],
+        ["core", "Core", "Planks, holds, rotation"],
+        ["plyometrics", "Plyometrics", "Jumps and bounds"],
+        ["conditioning", "Conditioning", "Rope, burpees, carries"],
+      ];
+      const GEAR = [
+        ["bodyweight", "Bodyweight", "No equipment"],
+        ["dumbbells", "Dumbbells", ""],
+        ["kettlebell", "Kettlebell", ""],
+        ["rope", "Jump rope", ""],
+        ["machines", "Gym machines", "Press, pulldown, leg press"],
+      ];
+      function rows(list, set) {
+        return list.map(([id, t, sub, few]) => '<button type="button" class="choice" data-act="toggle" data-id="' + id + '" aria-pressed="' + set.has(id) + '"><span><span class="t">' + t + (few ? '<span class="few">Few plans yet</span>' : "") + "</span>" + (sub ? '<span class="s">' + sub + "</span>" : "") + '</span><span class="check">' + ICON_CHECK + "</span></button>").join("");
+      }
+      function render() {
+        const n = state.q === 0 ? 3 : 4;
+        const bars = [1, 2, 3, 4, 5, 6, 7].map((i) => '<i class="' + (i <= n ? "on" : "") + '"></i>').join("");
+        let body;
+        if (state.q === 0) {
+          body = '<h2 class="title">What do you enjoy?</h2><p class="q-hint">Pick any. Your week leans toward these. Pick none for a mix.</p>' + rows(LIKES, state.likes);
+        } else {
+          body = '<h2 class="title">Which equipment do you like?</h2><p class="q-hint">Pick what you have or prefer.</p>' + rows(GEAR, state.gear) +
+            '<div class="switch-row"><span class="grow"><b>Only use these</b><span>' + (state.onlyGear ? "Plans need only what you picked." : "Off: your picks come first, others can still appear.") + '</span></span><button type="button" class="switch" role="switch" data-act="only" aria-checked="' + state.onlyGear + '" aria-label="Only use these"></button></div>';
+        }
+        root.innerHTML = '<div class="body"><p class="kicker">' + n + ' of 7</p><div class="progress">' + bars + "</div>" + body + "</div>" +
+          '<div class="foot"><button type="button" class="btn outlined grow" data-act="back">Back</button><button type="button" class="btn filled grow" data-act="next">' + (state.q === 0 ? "Next" : "Next: Experience") + "</button></div>";
+      }
+      root.addEventListener("click", (e) => {
+        const b = e.target.closest("[data-act]");
+        if (!b) return;
+        const act = b.dataset.act;
+        if (act === "toggle") {
+          const set = state.q === 0 ? state.likes : state.gear;
+          const id = b.dataset.id;
+          if (set.has(id)) set.delete(id); else set.add(id);
+        } else if (act === "only") state.onlyGear = !state.onlyGear;
+        else if (act === "next") state.q = Math.min(1, state.q + 1);
+        else if (act === "back") state.q = Math.max(0, state.q - 1);
+        render();
+      });
+      render();
+    })();
+
+    const html = document.documentElement;
+    document.getElementById("theme").addEventListener("click", (e) => {
+      const dark = html.getAttribute("data-theme") === "dark";
+      html.setAttribute("data-theme", dark ? "light" : "dark");
+      e.currentTarget.textContent = dark ? "Dark" : "Light";
+    });
+  </script>
+</body>
+</html>

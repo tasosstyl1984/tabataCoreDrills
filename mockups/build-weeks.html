@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Build my weeks — layout samples</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8f9ff;
+      --bg-glow-a: #d3e4ff;
+      --surface: #ffffff;
+      --surface-high: #eceef4;
+      --text: #191c20;
+      --muted: #43474e;
+      --faint: #73777f;
+      --primary: #39608f;
+      --primary-soft: #d3e4ff;
+      --on-primary: #1d4875;
+      --line: #c3c6cf;
+      --shadow: 0 10px 28px rgba(25, 28, 32, 0.08);
+      --phone: #e7eaf2;
+      --go-text: #fff;
+    }
+    [data-theme="dark"] {
+      --bg: #111418;
+      --bg-glow-a: #1d4875;
+      --surface: #1d2024;
+      --surface-high: #272a2f;
+      --text: #e1e2e8;
+      --muted: #c3c6cf;
+      --faint: #8d9199;
+      --primary: #a3c9fe;
+      --primary-soft: #1d4875;
+      --on-primary: #d3e4ff;
+      --line: #43474e;
+      --shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+      --phone: #0c0e11;
+      --go-text: #00315b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Roboto, "Segoe UI", system-ui, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(900px 420px at 8% -10%, var(--bg-glow-a) 0%, transparent 55%),
+        var(--bg);
+      line-height: 1.45;
+    }
+    header.page {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 24px 8px;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: flex-end;
+    }
+    h1 { margin: 0 0 6px; font-size: 28px; letter-spacing: -0.02em; }
+    .lede { margin: 0; max-width: 680px; color: var(--muted); }
+    button.theme {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .board {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 18px 24px 56px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 32px 22px;
+    }
+    @media (max-width: 860px) {
+      .board { grid-template-columns: 1fr; }
+      header.page { flex-direction: column; align-items: flex-start; }
+    }
+    .idea h2 { margin: 0 0 4px; font-size: 16px; }
+    .idea p.why { margin: 0 0 12px; color: var(--muted); font-size: 14px; min-height: 2.8em; }
+    .phone {
+      width: 400px;
+      max-width: 100%;
+      margin: 0 auto;
+      background: var(--phone);
+      border-radius: 28px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+    .sheet {
+      background: var(--surface);
+      border-radius: 18px;
+      height: 700px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .body {
+      flex: 1;
+      overflow: auto;
+      padding: 16px 16px 8px;
+    }
+    .dock {
+      padding: 10px 16px 14px;
+      border-top: 1px solid var(--line);
+      background: var(--surface);
+    }
+    .kicker {
+      color: var(--faint);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .title {
+      margin: 2px 0 10px;
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+    .summary {
+      margin: 8px 0 0;
+      color: var(--on-primary);
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .row-label {
+      margin: 12px 0 6px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--faint);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .chips, .targets { display: flex; flex-wrap: wrap; gap: 6px; }
+    button.chip, button.word, button.dot, button.card, button.tile, button.q, button.rhythm, button.act, button.col, button.go, button.ghost, button.edit, button.tune-row, button.reset {
+      font: inherit;
+      cursor: pointer;
+      color: var(--text);
+    }
+    button.chip {
+      border: 1px solid transparent;
+      background: var(--surface-high);
+      border-radius: 999px;
+      padding: 7px 10px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    button.chip[aria-pressed="true"], button.tile[aria-pressed="true"], button.q[aria-pressed="true"], button.rhythm[aria-pressed="true"], button.dot[aria-pressed="true"], button.card[aria-pressed="true"], button.act[aria-pressed="true"] {
+      background: var(--primary-soft);
+      color: var(--on-primary);
+    }
+    .strip { display: flex; gap: 4px; }
+    button.pill {
+      flex: 1;
+      min-width: 0;
+      border: 0;
+      border-radius: 12px;
+      padding: 8px 2px 7px;
+      background: var(--surface-high);
+      color: var(--faint);
+      font: inherit;
+      cursor: pointer;
+      text-align: center;
+    }
+    button.pill strong, button.pill em { display: block; font-style: normal; }
+    button.pill strong { font-size: 11px; font-weight: 800; letter-spacing: 0.02em; }
+    button.pill em { margin-top: 4px; font-size: 10px; font-weight: 700; line-height: 1.15; }
+    button.pill[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--go-text);
+    }
+    .swap { margin-top: 14px; }
+    .swap .cards { gap: 10px; }
+    .week-line {
+      margin: 0;
+      flex: 1;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+    .week-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 12px;
+    }
+    button.reset {
+      border: 0;
+      background: transparent;
+      color: var(--on-primary);
+      font-weight: 800;
+      font-size: 13px;
+      padding: 2px 0;
+      white-space: nowrap;
+    }
+    .strip.loose { gap: 8px; }
+    .strip.loose button.pill {
+      min-height: 52px;
+      padding: 8px 0;
+      border-radius: 16px;
+    }
+    .strip.loose button.pill em { display: none; }
+    .strip.loose button.pill strong { font-size: 13px; }
+    .strip.loose button.pill[aria-pressed="false"] strong::after {
+      content: "+";
+      display: block;
+      margin-top: 2px;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1;
+      opacity: 0.7;
+    }
+    .strip.loose button.pill.yours strong::after {
+      content: "";
+      display: block;
+      width: 5px;
+      height: 5px;
+      margin: 6px auto 0;
+      border-radius: 50%;
+      background: currentColor;
+    }
+    .tune { margin-top: 18px; display: grid; gap: 8px; }
+    button.tune-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      border: 0;
+      background: var(--surface-high);
+      border-radius: 14px;
+      padding: 14px 16px;
+      text-align: left;
+    }
+    button.tune-row span {
+      color: var(--faint);
+      font-size: 13px;
+      font-weight: 700;
+    }
+    button.tune-row strong { font-size: 15px; font-weight: 800; }
+    button.tune-row[aria-expanded="true"] {
+      background: var(--primary-soft);
+      color: var(--on-primary);
+    }
+    button.tune-row[aria-expanded="true"] span { color: var(--on-primary); }
+    .tune-open { padding: 4px 2px 8px; }
+    .tune-open .chips { gap: 8px; }
+    .tune-open button.chip { padding: 10px 14px; }
+    button.go {
+      width: 100%;
+      border: 0;
+      border-radius: 12px;
+      background: var(--primary);
+      color: var(--go-text);
+      font-weight: 800;
+      padding: 12px;
+    }
+    button.go:disabled { opacity: 0.4; cursor: default; }
+    button.ghost {
+      border: 1px solid var(--line);
+      background: transparent;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-weight: 700;
+    }
+    .nav { display: flex; gap: 8px; margin-top: 12px; }
+    .nav .ghost, .nav .go { width: auto; flex: 1; }
+    .sentence-line {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.35;
+    }
+    button.word {
+      border: 0;
+      border-bottom: 2px solid var(--primary);
+      background: transparent;
+      padding: 0 1px;
+      font-weight: 900;
+      color: var(--on-primary);
+    }
+    button.word[aria-pressed="true"] {
+      background: var(--primary-soft);
+      border-radius: 4px;
+    }
+    .choice-pop { margin-top: 12px; }
+    .dots { display: flex; justify-content: space-between; gap: 8px; }
+    button.dot {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 0;
+      background: var(--surface-high);
+      font-weight: 800;
+      font-size: 12px;
+    }
+    .when-line { margin: 14px 0 0; font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
+    .cards { display: grid; gap: 8px; }
+    button.card, button.rhythm, button.q {
+      display: block;
+      width: 100%;
+      text-align: left;
+      border: 0;
+      border-radius: 14px;
+      background: var(--surface-high);
+      padding: 12px 14px;
+    }
+    button.card strong, button.rhythm strong, button.q strong { display: block; font-size: 15px; }
+    button.card span, button.rhythm span, button.q span {
+      display: block;
+      margin-top: 2px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    button.card[aria-pressed="true"] span, button.rhythm[aria-pressed="true"] span, button.q[aria-pressed="true"] span { color: var(--on-primary); }
+    .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    button.tile {
+      border: 0;
+      border-radius: 14px;
+      background: var(--surface-high);
+      padding: 14px 8px;
+      font-weight: 800;
+    }
+    .mins { display: flex; gap: 8px; margin-top: 8px; }
+    .mins button.tile { flex: 1; }
+    .thin { display: grid; gap: 2px; margin-bottom: 8px; }
+    .thin div {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .thin div span:first-child { color: var(--faint); width: 28px; }
+    .thin div span:last-child { text-align: right; }
+    .thin div.rest span:last-child { color: var(--faint); font-weight: 600; }
+    .progress { margin-bottom: 8px; color: var(--faint); font-size: 12px; font-weight: 800; letter-spacing: 0.06em; }
+    .thumb { display: flex; gap: 4px; margin-bottom: 8px; }
+    .thumb i {
+      flex: 1;
+      min-width: 0;
+      height: 36px;
+      border-radius: 8px;
+      background: var(--surface-high);
+      color: var(--faint);
+      font-style: normal;
+      font-size: 9px;
+      font-weight: 800;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 3px;
+      text-align: center;
+    }
+    .thumb i.on { background: var(--primary); color: var(--go-text); }
+    .week-list { display: grid; gap: 6px; margin-top: 12px; }
+    .week-list div {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--surface-high);
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .week-list div.rest { color: var(--faint); background: transparent; border: 1px dashed var(--line); }
+    .acts { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+    button.act {
+      border: 0;
+      border-radius: 999px;
+      background: var(--surface-high);
+      padding: 8px 10px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .quiet {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: center;
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .planner-head { display: flex; gap: 6px; margin-bottom: 8px; }
+    .planner-head button.chip { flex: 1; padding-inline: 6px; }
+    .cols {
+      display: flex;
+      gap: 4px;
+      align-items: flex-start;
+      min-height: 280px;
+    }
+    button.col {
+      flex: 1;
+      min-width: 0;
+      border: 0;
+      border-radius: 12px;
+      padding: 8px 2px;
+      background: var(--surface-high);
+      color: var(--faint);
+      text-align: center;
+    }
+    button.col strong, button.col em, button.col b { display: block; font-style: normal; }
+    button.col strong { font-size: 10px; letter-spacing: 0.04em; }
+    button.col em { margin-top: 8px; font-size: 11px; font-weight: 800; line-height: 1.15; color: inherit; }
+    button.col b { margin-top: 6px; font-size: 10px; font-weight: 700; }
+    button.col.on {
+      min-height: 250px;
+      background: var(--primary);
+      color: var(--go-text);
+    }
+    button.col.off { min-height: 72px; }
+    .tool-pop { margin-bottom: 8px; }
+    .program {
+      border-radius: 16px;
+      background: var(--surface-high);
+      padding: 14px;
+    }
+    .program .headline { margin: 0 0 8px; font-size: 18px; font-weight: 900; letter-spacing: -0.02em; }
+    .meta { margin: 0 0 4px; font-size: 14px; font-weight: 700; color: var(--muted); }
+    .meta.on { color: var(--text); }
+    button.edit {
+      margin-top: 8px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--primary);
+      color: var(--go-text);
+      font-weight: 800;
+      padding: 8px 12px;
+    }
+    .open-group { margin-top: 10px; }
+    .timeline { margin: 14px 0 0; padding: 0; list-style: none; }
+    .timeline li {
+      position: relative;
+      padding: 0 0 12px 16px;
+      border-left: 2px solid var(--line);
+      margin-left: 5px;
+    }
+    .timeline li:last-child { border-left-color: transparent; padding-bottom: 0; }
+    .timeline li::before {
+      content: "";
+      position: absolute;
+      left: -5px;
+      top: 4px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--line);
+    }
+    .timeline li.on::before { background: var(--primary); }
+    .timeline .d { font-size: 12px; font-weight: 800; color: var(--faint); }
+    .timeline .n { font-weight: 800; }
+    .timeline li.rest .n { color: var(--faint); font-weight: 600; }
+  </style>
+</head>
+<body>
+  <header class="page">
+    <div>
+      <h1>Build my weeks</h1>
+      <p class="lede">Eight ways to choose a week without a long form. Tap inside each phone. The week updates as you choose.</p>
+    </div>
+    <button class="theme" id="theme" type="button">Dark</button>
+  </header>
+  <main class="board" id="board">
+    <article class="idea">
+      <h2>1. Week strip</h2>
+      <p class="why">The week starts on Monday, Wednesday, and Friday. You set the days: tap a rest day to add it, then tap a training day if you want a different workout.</p>
+      <div class="phone"><div class="sheet" id="s1" data-sample="s1"></div></div>
+    </article>
+    <article class="idea">
+      <h2>2. Three steps</h2>
+      <p class="why">When, what, and how are one decision each. The week stays pinned under the step you are on.</p>
+      <div class="phone"><div class="sheet" id="s2" data-sample="s2"></div></div>
+    </article>
+    <article class="idea">
+      <h2>3. One question</h2>
+      <p class="why">Each answer is a large target. A thin week at the bottom fills in as you go.</p>
+      <div class="phone"><div class="sheet" id="s3" data-sample="s3"></div></div>
+    </article>
+    <article class="idea">
+      <h2>4. Ready rhythms</h2>
+      <p class="why">Start from a pattern that already has days. Equipment and length are the only tweaks.</p>
+      <div class="phone"><div class="sheet" id="s4" data-sample="s4"></div></div>
+    </article>
+    <article class="idea">
+      <h2>5. Finished week</h2>
+      <p class="why">A full week is already there. Short actions rewrite it. Experience and length stay in the footer.</p>
+      <div class="phone"><div class="sheet" id="s5" data-sample="s5"></div></div>
+    </article>
+    <article class="idea">
+      <h2>6. Planner columns</h2>
+      <p class="why">Seven columns are the whole screen. Workout days stand tall. Rest days stay short.</p>
+      <div class="phone"><div class="sheet" id="s6" data-sample="s6"></div></div>
+    </article>
+    <article class="idea">
+      <h2>7. Sentence</h2>
+      <p class="why">The plan is one line. Tap a word to change it. There are no section headings.</p>
+      <div class="phone"><div class="sheet" id="s7" data-sample="s7"></div></div>
+    </article>
+    <article class="idea">
+      <h2>8. Program card</h2>
+      <p class="why">One card says the plan in plain language. Only one group opens at a time, so the screen never becomes a form.</p>
+      <div class="phone"><div class="sheet" id="s8" data-sample="s8"></div></div>
+    </article>
+  </main>
+  <script>
+    const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+    const DAYS_LONG = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+    const GOALS = [
+      ["fitter", "Get fitter"],
+      ["habit", "Keep the habit"],
+      ["conditioning", "Push conditioning"],
+    ];
+    const FOCUSES = [
+      ["upper", "Upper body"],
+      ["chest", "Chest"],
+      ["back", "Back"],
+      ["lower", "Lower body"],
+      ["core", "Core"],
+      ["full", "Full body"],
+      ["cardio", "Cardio"],
+    ];
+    const EQUIPS = [
+      ["any", "Any"],
+      ["machines", "Machines"],
+      ["nomachine", "No machines"],
+      ["bodyweight", "Bodyweight"],
+    ];
+    const EXPS = [
+      ["newer", "New"],
+      ["regular", "Regular"],
+      ["advanced", "Advanced"],
+    ];
+    const MINS = [30, 40, 50];
+    const WEEKS = [4, 8, 12];
+    const RHYTHMS = {
+      habit: [0, 3],
+      mix: [0, 2, 4],
+      split: [0, 1, 3, 4],
+    };
+
+    const POOLS = {
+      any: {
+        full: ["Chest Machines", "Core Holds", "Tabata Classic", "Lower Functional"],
+        upper: ["Push Pull Core", "Dumbbell Arms", "Shoulders and Back"],
+        chest: ["Chest Press", "Chest Fly", "Chest Machines"],
+        back: ["Back Machines", "Push Pull Core", "KB Complex"],
+        lower: ["Lower Functional", "Split Squat", "Legs"],
+        core: ["Core Holds", "Core Rotation", "Core Basics"],
+        cardio: ["Tabata Classic", "Engine", "Jump Rope"],
+      },
+      machines: {
+        full: ["Chest Machines", "Back Machines", "Legs Machines", "Core Machines"],
+        upper: ["Chest Machines", "Back Machines", "Shoulder Machines"],
+        chest: ["Chest Machines", "Chest Press", "Fly Machine"],
+        back: ["Back Machines", "Row Machine", "Pulldown"],
+        lower: ["Legs Machines", "Leg Press", "Calf Machine"],
+        core: ["Core Machines", "Ab Machine", "Rotary Torso"],
+        cardio: ["Rower", "Bike", "SkiErg"],
+      },
+      nomachine: {
+        full: ["KB Complex", "Dumbbell Arms", "Core Holds", "Tabata Classic"],
+        upper: ["Dumbbell Arms", "Shoulders and Back", "Push Pull Core"],
+        chest: ["Dumbbell Press", "Chest Fly", "Pushups"],
+        back: ["KB Row", "Dumbbell Row", "Face Pull"],
+        lower: ["Split Squat", "KB Swing", "Lower Functional"],
+        core: ["Core Holds", "Core Rotation", "KB Dead Bug"],
+        cardio: ["Jump Rope", "Tabata Classic", "Engine"],
+      },
+      bodyweight: {
+        full: ["Tabata Classic", "Core Holds", "Pushups", "Lower Functional"],
+        upper: ["Pushups", "Pike Pushups", "Inverted Row"],
+        chest: ["Pushups", "Decline Pushups", "Chest Fly"],
+        back: ["Inverted Row", "Superman", "Pull-up"],
+        lower: ["Split Squat", "Glute Bridge", "Walking Lunge"],
+        core: ["Core Holds", "Dead Bug", "Hollow Hold"],
+        cardio: ["Tabata Classic", "Jumping Jacks", "High Knees"],
+      },
+    };
+
+    function fresh(extra) {
+      return Object.assign({
+        days: [0, 2, 4],
+        goal: "fitter",
+        focuses: ["full"],
+        equipment: "any",
+        minutes: 40,
+        weeks: 8,
+        experience: "regular",
+        step: 0,
+        word: "",
+        tool: "",
+        edit: "days",
+        used: false,
+        pins: {},
+        openDay: null,
+        panel: "",
+      }, extra);
+    }
+
+    const apps = {
+      s1: fresh(),
+      s2: fresh(),
+      s3: fresh(),
+      s4: fresh(),
+      s5: fresh(),
+      s6: fresh({ tool: "" }),
+      s7: fresh(),
+      s8: fresh(),
+    };
+
+    function labelOf(list, id) {
+      const hit = list.find((row) => row[0] === id);
+      return hit ? hit[1] : id;
+    }
+
+    function focusIds(state) {
+      if (!state.focuses.length || state.focuses.includes("full")) return ["full"];
+      return state.focuses;
+    }
+
+    function focusText(state) {
+      const ids = focusIds(state);
+      if (ids.length === 1 && ids[0] === "full") return "Full body";
+      return ids.map((id) => labelOf(FOCUSES, id)).join(", ");
+    }
+
+    function poolFor(state) {
+      const table = POOLS[state.equipment] || POOLS.any;
+      const names = [];
+      for (const id of focusIds(state)) {
+        for (const name of table[id] || table.full) {
+          if (!names.includes(name)) names.push(name);
+        }
+      }
+      if (state.experience === "newer") return names.slice(0, Math.max(1, names.length - 1));
+      if (state.experience === "advanced") return names.slice().reverse();
+      return names;
+    }
+
+    function weekOf(state) {
+      const pool = poolFor(state);
+      const days = state.days.slice().sort((a, b) => a - b);
+      const slots = Array(7).fill(null);
+      days.forEach((day, index) => {
+        const pinned = state.pins && state.pins[day];
+        slots[day] = pinned || pool[index % pool.length];
+      });
+      return slots;
+    }
+
+    function shortName(name) {
+      if (!name) return "Rest";
+      return name
+        .replace(" Machines", "")
+        .replace(" Classic", "")
+        .replace(" Functional", "")
+        .replace(" and Back", "");
+    }
+
+    function daySentence(state) {
+      const names = state.days.slice().sort((a, b) => a - b).map((d) => DAYS_LONG[d]);
+      if (!names.length) return "Pick at least one day";
+      if (names.length === 1) return names[0];
+      return names.slice(0, -1).join(", ") + " and " + names[names.length - 1];
+    }
+
+    function summary(state) {
+      const n = state.days.length;
+      const gear = labelOf(EQUIPS, state.equipment).toLowerCase();
+      return n + (n === 1 ? " day" : " days") + " · about " + state.minutes + " min · " + gear + " · " + state.weeks + " weeks";
+    }
+
+    function chip(act, value, text, on) {
+      return '<button type="button" class="chip" data-act="' + act + '" data-value="' + value + '" aria-pressed="' + (on ? "true" : "false") + '">' + text + "</button>";
+    }
+
+    function chips(act, list, current) {
+      return '<div class="chips">' + list.map((row) => chip(act, row[0], row[1], current === row[0])).join("") + "</div>";
+    }
+
+    function focusChips(state) {
+      const ids = focusIds(state);
+      return '<div class="chips targets">' + FOCUSES.map((row) => chip("focus", row[0], row[1], ids.includes(row[0]))).join("") + "</div>";
+    }
+
+    function minChips(state) {
+      return '<div class="chips">' + MINS.map((n) => chip("minutes", String(n), n + " min", state.minutes === n)).join("") + "</div>";
+    }
+
+    function weekChips(state) {
+      return '<div class="chips">' + WEEKS.map((n) => chip("weeks", String(n), n + " weeks", state.weeks === n)).join("") + "</div>";
+    }
+
+    function expChips(state) {
+      return chips("experience", EXPS, state.experience);
+    }
+
+    function strip(state) {
+      const slots = weekOf(state);
+      return '<div class="strip loose">' + DAYS.map((day, i) => {
+        const on = slots[i];
+        const yours = state.pins && state.pins[i];
+        const open = state.openDay === i;
+        return '<button type="button" class="pill' + (yours ? " yours" : "") + '" data-act="open-day" data-value="' + i + '" aria-pressed="' + (on ? "true" : "false") + '" aria-expanded="' + open + '"><strong>' + day + "</strong><em>" + (on ? shortName(on) : "Rest") + "</em></button>";
+      }).join("") + "</div>";
+    }
+
+    function swapChoices(state, day) {
+      const current = weekOf(state)[day];
+      const table = POOLS[state.equipment] || POOLS.any;
+      const names = [];
+      for (const id of ["full", "core", "lower", "back", "upper", "cardio", "chest"]) {
+        for (const name of table[id] || []) {
+          if (!names.includes(name)) names.push(name);
+        }
+      }
+      const picked = [];
+      if (current) picked.push(current);
+      for (const name of names) {
+        if (picked.length >= 4) break;
+        if (!picked.includes(name)) picked.push(name);
+      }
+      return picked;
+    }
+
+    function swapList(state) {
+      if (state.openDay == null) {
+        return '<p class="summary">Tap + to add a day. Tap a training day to change it.</p>';
+      }
+      const day = state.openDay;
+      const current = weekOf(state)[day];
+      const options = swapChoices(state, day).map((name) => {
+        return '<button type="button" class="q" data-act="pin" data-value="' + name + '" aria-pressed="' + (name === current) + '"><strong>' + name + "</strong></button>";
+      }).join("");
+      return '<div class="swap"><div class="row-label">Change ' + DAYS_LONG[day] + '</div><div class="cards">'
+        + options
+        + '<button type="button" class="q" data-act="pin" data-value="__rest" aria-pressed="false"><strong>Remove this day</strong></button>'
+        + "</div></div>";
+    }
+
+    function thinRows(state) {
+      const slots = weekOf(state);
+      return '<div class="thin">' + slots.map((name, i) => {
+        const rest = !name;
+        return '<div class="' + (rest ? "rest" : "") + '"><span>' + DAYS[i] + "</span><span>" + (rest ? "Rest" : name) + "</span></div>";
+      }).join("") + "</div>";
+    }
+
+    function weekList(state) {
+      const slots = weekOf(state);
+      return '<div class="week-list">' + slots.map((name, i) => {
+        return '<div class="' + (name ? "" : "rest") + '"><span>' + DAYS_LONG[i] + "</span><span>" + (name ? name : "Rest") + "</span></div>";
+      }).join("") + "</div>";
+    }
+
+    function thumb(state) {
+      const slots = weekOf(state);
+      return '<div class="thumb">' + slots.map((name, i) => {
+        return '<i class="' + (name ? "on" : "") + '">' + DAYS[i] + "</i>";
+      }).join("") + "</div>";
+    }
+
+    function goButton(state) {
+      const ready = state.days.length > 0;
+      const text = state.used ? "Week ready" : "Use this week";
+      return '<button type="button" class="go" data-act="use" ' + (ready ? "" : "disabled") + ">" + text + "</button>";
+    }
+
+    function sameDays(a, b) {
+      if (a.length !== b.length) return false;
+      const left = a.slice().sort().join(",");
+      const right = b.slice().sort().join(",");
+      return left === right;
+    }
+
+    function daysChanged(state) {
+      const pinned = state.pins && Object.keys(state.pins).length > 0;
+      return pinned || !sameDays(state.days, RHYTHMS.mix);
+    }
+
+    function weekLine(state) {
+      const slots = weekOf(state);
+      const parts = [];
+      slots.forEach((name, i) => {
+        if (name) parts.push(DAYS[i] + " " + shortName(name));
+      });
+      return parts.length ? parts.join(" · ") : "No training days yet";
+    }
+
+    function tuneRow(state, id, label, value, body) {
+      const open = state.panel === id;
+      return '<button type="button" class="tune-row" data-act="panel" data-value="' + id + '" aria-expanded="' + open + '"><span>' + label + "</span><strong>" + value + "</strong></button>"
+        + (open ? '<div class="tune-open">' + body + "</div>" : "");
+    }
+
+    function renderStrip(state) {
+      const gear = labelOf(EQUIPS, state.equipment);
+      return ''
+        + '<div class="body">'
+        + '<div class="kicker">Build my weeks</div>'
+        + '<div class="title">Your week</div>'
+        + strip(state)
+        + '<div class="week-head"><p class="week-line">' + weekLine(state) + "</p>"
+        + (daysChanged(state) ? '<button type="button" class="reset" data-act="reset-days">Reset</button>' : "")
+        + "</div>"
+        + swapList(state)
+        + '<div class="tune">'
+        + tuneRow(state, "goal", "Goal", labelOf(GOALS, state.goal), chips("goal", GOALS, state.goal))
+        + tuneRow(state, "focus", "Target", focusText(state), focusChips(state))
+        + tuneRow(state, "equipment", "Equipment", gear, chips("equipment", EQUIPS, state.equipment))
+        + tuneRow(state, "minutes", "Session", state.minutes + " min", minChips(state))
+        + tuneRow(state, "experience", "Experience", labelOf(EXPS, state.experience), expChips(state))
+        + tuneRow(state, "weeks", "How long", state.weeks + " weeks", weekChips(state))
+        + "</div></div>"
+        + '<div class="dock">' + goButton(state) + "</div>";
+    }
+
+    function renderSteps(state) {
+      let body = "";
+      if (state.step === 0) {
+        body = '<div class="kicker">When · 1 of 3</div><div class="title">Which days?</div>'
+          + '<div class="dots">' + DAYS.map((day, i) => {
+            const on = state.days.includes(i);
+            return '<button type="button" class="dot" data-act="day" data-value="' + i + '" aria-pressed="' + on + '">' + day[0] + "</button>";
+          }).join("") + "</div>"
+          + '<p class="when-line">' + daySentence(state) + "</p>";
+      } else if (state.step === 1) {
+        body = '<div class="kicker">What · 2 of 3</div><div class="title">What are you training?</div>'
+          + '<div class="cards">' + GOALS.map((row) => {
+            const sub = row[0] === "fitter" ? "Strength and conditioning" : row[0] === "habit" ? "Short and repeatable" : "Harder work, still controlled";
+            return '<button type="button" class="card" data-act="goal" data-value="' + row[0] + '" aria-pressed="' + (state.goal === row[0]) + '"><strong>' + row[1] + "</strong><span>" + sub + "</span></button>";
+          }).join("") + "</div>"
+          + '<div class="row-label">Target</div>' + focusChips(state);
+      } else {
+        body = '<div class="kicker">How · 3 of 3</div><div class="title">How should it feel?</div>'
+          + '<div class="tiles">' + EQUIPS.map((row) => {
+            return '<button type="button" class="tile" data-act="equipment" data-value="' + row[0] + '" aria-pressed="' + (state.equipment === row[0]) + '">' + row[1] + "</button>";
+          }).join("") + "</div>"
+          + '<div class="mins">' + MINS.map((n) => '<button type="button" class="tile" data-act="minutes" data-value="' + n + '" aria-pressed="' + (state.minutes === n) + '">' + n + "</button>").join("") + "</div>"
+          + '<div class="row-label">Experience</div>' + expChips(state)
+          + '<div class="row-label">How long</div>' + weekChips(state);
+      }
+      const nav = '<div class="nav">'
+        + (state.step > 0 ? '<button type="button" class="ghost" data-act="back">Back</button>' : "")
+        + (state.step < 2 ? '<button type="button" class="go" data-act="next">Next</button>' : "")
+        + "</div>";
+      return '<div class="body">' + body + nav + "</div>"
+        + '<div class="dock">' + thinRows(state) + goButton(state) + "</div>";
+    }
+
+    function renderQuestion(state) {
+      const titles = ["Which days?", "What is the goal?", "What is the target?", "Gear and length", "How many weeks?"];
+      let body = "";
+      if (state.step === 0) {
+        body = '<div class="cards">' + DAYS_LONG.map((name, i) => {
+          return '<button type="button" class="q" data-act="day" data-value="' + i + '" aria-pressed="' + state.days.includes(i) + '"><strong>' + name + "</strong></button>";
+        }).join("") + "</div>";
+      } else if (state.step === 1) {
+        body = '<div class="cards">' + GOALS.map((row) => {
+          return '<button type="button" class="q" data-act="goal" data-value="' + row[0] + '" aria-pressed="' + (state.goal === row[0]) + '"><strong>' + row[1] + "</strong></button>";
+        }).join("") + "</div>";
+      } else if (state.step === 2) {
+        body = '<div class="cards">' + FOCUSES.map((row) => {
+          const on = focusIds(state).includes(row[0]);
+          return '<button type="button" class="q" data-act="focus" data-value="' + row[0] + '" aria-pressed="' + on + '"><strong>' + row[1] + "</strong></button>";
+        }).join("") + "</div>";
+      } else if (state.step === 3) {
+        body = '<div class="tiles">' + EQUIPS.map((row) => {
+          return '<button type="button" class="tile" data-act="equipment" data-value="' + row[0] + '" aria-pressed="' + (state.equipment === row[0]) + '">' + row[1] + "</button>";
+        }).join("") + "</div>"
+          + '<div class="row-label">Session</div>' + minChips(state)
+          + '<div class="row-label">Experience</div>' + expChips(state);
+      } else {
+        body = '<div class="cards">' + WEEKS.map((n) => {
+          return '<button type="button" class="q" data-act="weeks" data-value="' + n + '" aria-pressed="' + (state.weeks === n) + '"><strong>' + n + " weeks</strong><span>Then keep or change it</span></button>";
+        }).join("") + "</div>";
+      }
+      const nav = '<div class="nav">'
+        + (state.step > 0 ? '<button type="button" class="ghost" data-act="back">Back</button>' : "")
+        + (state.step < 4 ? '<button type="button" class="go" data-act="next">Next</button>' : "")
+        + "</div>";
+      return '<div class="body"><div class="progress">' + (state.step + 1) + " of 5</div><div class=\"title\">" + titles[state.step] + "</div>" + body + nav + "</div>"
+        + '<div class="dock">' + thumb(state) + goButton(state) + "</div>";
+    }
+
+    function renderRhythms(state) {
+      const cards = [
+        ["habit", "Easy habit", "Monday and Thursday"],
+        ["mix", "3-day mix", "Monday, Wednesday, Friday"],
+        ["split", "4-day split", "Monday, Tuesday, Thursday, Friday"],
+      ];
+      return '<div class="body"><div class="kicker">Start here</div><div class="title">Pick a rhythm</div>'
+        + '<div class="cards">' + cards.map((row) => {
+          const on = sameDays(state.days, RHYTHMS[row[0]]);
+          return '<button type="button" class="rhythm" data-act="rhythm" data-value="' + row[0] + '" aria-pressed="' + on + '"><strong>' + row[1] + "</strong><span>" + row[2] + "</span></button>";
+        }).join("") + "</div>"
+        + weekList(state)
+        + '<div class="row-label">Equipment</div>' + chips("equipment", EQUIPS, state.equipment)
+        + '<div class="row-label">Session</div>' + minChips(state)
+        + '<div class="row-label">Experience</div>' + expChips(state)
+        + '<div class="row-label">How long</div>' + weekChips(state)
+        + "</div><div class=\"dock\">" + goButton(state) + "</div>";
+    }
+
+    function renderFinished(state) {
+      return '<div class="body"><div class="kicker">Ready to train</div><div class="title">' + summary(state) + "</div>"
+        + '<div class="acts">'
+        + '<button type="button" class="act" data-act="shorter" aria-pressed="' + (state.minutes === 30) + '">Shorter</button>'
+        + '<button type="button" class="act" data-act="machines" aria-pressed="' + (state.equipment === "machines") + '">Machines only</button>'
+        + '<button type="button" class="act" data-act="core" aria-pressed="' + (focusIds(state).length === 1 && focusIds(state)[0] === "core") + '">More core</button>'
+        + '<button type="button" class="act" data-act="swap">Swap Friday</button>'
+        + "</div>"
+        + weekList(state)
+        + "</div><div class=\"dock\"><div class=\"quiet\"><span>Experience</span><span>How long</span></div>"
+        + expChips(state)
+        + '<div style="height:8px"></div>' + weekChips(state)
+        + '<div style="height:10px"></div>' + goButton(state) + "</div>";
+    }
+
+    function renderPlanner(state) {
+      const slots = weekOf(state);
+      const goalShort = state.goal === "fitter" ? "Fitter" : state.goal === "habit" ? "Habit" : "Conditioning";
+      const eqShort = labelOf(EQUIPS, state.equipment);
+      let pop = "";
+      if (state.tool === "goal") pop = '<div class="tool-pop">' + chips("goal", GOALS, state.goal) + "</div>";
+      if (state.tool === "equipment") pop = '<div class="tool-pop">' + chips("equipment", EQUIPS, state.equipment) + "</div>";
+      if (state.tool === "minutes") pop = '<div class="tool-pop">' + minChips(state) + "</div>";
+      const lowerPop = state.tool === "experience"
+        ? '<div class="tool-pop">' + expChips(state) + "</div>"
+        : state.tool === "weeks"
+          ? '<div class="tool-pop">' + weekChips(state) + "</div>"
+          : "";
+      return '<div class="body"><div class="kicker">This week</div><div class="title">' + focusText(state) + "</div>"
+        + '<div class="planner-head">'
+        + '<button type="button" class="chip" data-act="tool" data-value="goal" aria-pressed="' + (state.tool === "goal") + '">' + goalShort + "</button>"
+        + '<button type="button" class="chip" data-act="tool" data-value="equipment" aria-pressed="' + (state.tool === "equipment") + '">' + eqShort + "</button>"
+        + '<button type="button" class="chip" data-act="tool" data-value="minutes" aria-pressed="' + (state.tool === "minutes") + '">' + state.minutes + " min</button>"
+        + "</div>"
+        + pop
+        + '<div class="cols">' + slots.map((name, i) => {
+          const on = Boolean(name);
+          return '<button type="button" class="col ' + (on ? "on" : "off") + '" data-act="day" data-value="' + i + '" aria-pressed="' + on + '"><strong>' + DAYS[i] + "</strong>"
+            + (on ? "<em>" + shortName(name) + "</em><b>" + state.minutes + "m</b>" : "<em>Rest</em>")
+            + "</button>";
+        }).join("") + "</div>"
+        + '<div class="row-label">Target</div>' + focusChips(state)
+        + '<div class="quiet"><span>' + labelOf(EXPS, state.experience) + "</span><span>" + state.weeks + " weeks</span></div>"
+        + '<div class="chips" style="margin-top:8px">'
+        + chip("tool", "experience", "Experience", state.tool === "experience")
+        + chip("tool", "weeks", state.weeks + " weeks", state.tool === "weeks")
+        + "</div>" + lowerPop + "</div><div class=\"dock\">" + goButton(state) + "</div>";
+    }
+
+    function renderSentence(state) {
+      const goal = labelOf(GOALS, state.goal).toLowerCase();
+      const n = state.days.length;
+      const gear = state.equipment === "any" ? "any gear" : labelOf(EQUIPS, state.equipment).toLowerCase();
+      const exp = labelOf(EXPS, state.experience).toLowerCase();
+      function word(id, text) {
+        return '<button type="button" class="word" data-act="word" data-value="' + id + '" aria-pressed="' + (state.word === id) + '">' + text + "</button>";
+      }
+      let pop = "";
+      if (state.word === "goal") pop = chips("goal", GOALS, state.goal);
+      if (state.word === "focus") pop = focusChips(state);
+      if (state.word === "days") {
+        pop = '<div class="chips">' + DAYS.map((day, i) => chip("day", String(i), day, state.days.includes(i))).join("") + "</div>";
+      }
+      if (state.word === "minutes") pop = minChips(state);
+      if (state.word === "equipment") pop = chips("equipment", EQUIPS, state.equipment);
+      if (state.word === "weeks") pop = weekChips(state);
+      if (state.word === "experience") pop = expChips(state);
+      return '<div class="body"><p class="sentence-line">I want to ' + word("goal", goal)
+        + ", focusing on " + word("focus", focusText(state).toLowerCase())
+        + ", " + word("days", n + (n === 1 ? " day" : " days"))
+        + " a week, about " + word("minutes", state.minutes + " min")
+        + ", with " + word("equipment", gear)
+        + ", for " + word("weeks", state.weeks + " weeks")
+        + ", at a " + word("experience", exp) + " level.</p>"
+        + (pop ? '<div class="choice-pop">' + pop + "</div>" : "")
+        + weekList(state)
+        + "</div><div class=\"dock\">" + goButton(state) + "</div>";
+    }
+
+    function renderProgram(state) {
+      const n = state.days.length;
+      const slots = weekOf(state);
+      let open = "";
+      if (state.edit === "days") {
+        open = '<div class="open-group"><div class="row-label">Days</div><div class="chips">'
+          + DAYS.map((day, i) => chip("day", String(i), day, state.days.includes(i))).join("")
+          + "</div></div>";
+      } else if (state.edit === "target") {
+        open = '<div class="open-group"><div class="row-label">Target</div>' + focusChips(state) + "</div>";
+      } else {
+        open = '<div class="open-group"><div class="row-label">Effort</div>'
+          + chips("equipment", EQUIPS, state.equipment)
+          + '<div style="height:8px"></div>' + minChips(state)
+          + '<div style="height:8px"></div>' + expChips(state)
+          + '<div style="height:8px"></div>' + weekChips(state)
+          + "</div>";
+      }
+      const timeline = '<ol class="timeline">' + slots.map((name, i) => {
+        return '<li class="' + (name ? "on" : "rest") + '"><div class="d">' + DAYS_LONG[i] + '</div><div class="n">' + (name ? name + " · " + state.minutes + " min" : "Rest") + "</div></li>";
+      }).join("") + "</ol>";
+      return '<div class="body"><div class="program"><p class="headline">' + labelOf(GOALS, state.goal) + " · " + n + (n === 1 ? " day" : " days") + " · " + state.weeks + " weeks</p>"
+        + '<p class="meta' + (state.edit === "days" ? " on" : "") + '">' + daySentence(state) + "</p>"
+        + '<p class="meta' + (state.edit === "target" ? " on" : "") + '">' + focusText(state) + "</p>"
+        + '<p class="meta' + (state.edit === "effort" ? " on" : "") + '">' + labelOf(EQUIPS, state.equipment) + " · " + state.minutes + " min · " + labelOf(EXPS, state.experience) + "</p>"
+        + '<button type="button" class="edit" data-act="cycle">Edit ' + (state.edit === "days" ? "days" : state.edit === "target" ? "target" : "effort") + "</button>"
+        + open
+        + timeline
+        + "</div></div><div class=\"dock\">" + goButton(state) + "</div>";
+    }
+
+    const renders = {
+      s1: renderStrip,
+      s2: renderSteps,
+      s3: renderQuestion,
+      s4: renderRhythms,
+      s5: renderFinished,
+      s6: renderPlanner,
+      s7: renderSentence,
+      s8: renderProgram,
+    };
+
+    function render(id) {
+      document.getElementById(id).innerHTML = renders[id](apps[id]);
+    }
+
+    function toggleDay(state, index) {
+      const days = new Set(state.days);
+      if (days.has(index)) days.delete(index);
+      else days.add(index);
+      state.days = [...days].sort((a, b) => a - b);
+    }
+
+    function toggleFocus(state, id) {
+      if (id === "full") {
+        state.focuses = ["full"];
+        return;
+      }
+      let next = state.focuses.filter((item) => item !== "full");
+      if (next.includes(id)) next = next.filter((item) => item !== id);
+      else next.push(id);
+      state.focuses = next.length ? next : ["full"];
+    }
+
+    function swapFriday(state) {
+      const days = new Set(state.days);
+      if (days.has(4)) {
+        const rest = [5, 6, 3, 1, 0, 2].find((day) => !days.has(day));
+        if (rest == null) return;
+        days.delete(4);
+        days.add(rest);
+      } else {
+        const train = [5, 3, 2, 1, 0, 6].find((day) => days.has(day));
+        if (train == null) return;
+        days.delete(train);
+        days.add(4);
+      }
+      state.days = [...days].sort((a, b) => a - b);
+    }
+
+    function apply(state, act, value) {
+      if (act === "day") toggleDay(state, Number(value));
+      else if (act === "open-day") {
+        const day = Number(value);
+        const training = weekOf(state)[day];
+        state.panel = "";
+        if (!training) {
+          if (!state.days.includes(day)) state.days.push(day);
+          state.days.sort((a, b) => a - b);
+          if (state.pins) delete state.pins[day];
+          state.openDay = null;
+        } else {
+          state.openDay = state.openDay === day ? null : day;
+        }
+      } else if (act === "panel") {
+        state.panel = state.panel === value ? "" : value;
+        state.openDay = null;
+      } else if (act === "reset-days") {
+        state.days = RHYTHMS.mix.slice();
+        state.pins = {};
+        state.openDay = null;
+      } else if (act === "pin") {
+        const day = state.openDay;
+        if (day == null) return;
+        if (!state.pins) state.pins = {};
+        if (value === "__rest") {
+          state.days = state.days.filter((item) => item !== day);
+          delete state.pins[day];
+        } else {
+          if (!state.days.includes(day)) state.days.push(day);
+          state.days.sort((a, b) => a - b);
+          state.pins[day] = value;
+        }
+        state.openDay = null;
+      } else if (act === "goal") state.goal = value;
+      else if (act === "focus") {
+        toggleFocus(state, value);
+        state.pins = {};
+        state.openDay = null;
+      } else if (act === "equipment") {
+        state.equipment = value;
+        state.pins = {};
+        state.openDay = null;
+      }
+      else if (act === "minutes") state.minutes = Number(value);
+      else if (act === "weeks") state.weeks = Number(value);
+      else if (act === "experience") state.experience = value;
+      else if (act === "next") state.step += 1;
+      else if (act === "back") state.step -= 1;
+      else if (act === "rhythm") state.days = RHYTHMS[value].slice();
+      else if (act === "shorter") state.minutes = state.minutes === 30 ? 40 : 30;
+      else if (act === "machines") state.equipment = state.equipment === "machines" ? "any" : "machines";
+      else if (act === "core") {
+        const only = state.focuses.length === 1 && state.focuses[0] === "core";
+        state.focuses = only ? ["full"] : ["core"];
+      } else if (act === "swap") swapFriday(state);
+      else if (act === "tool") state.tool = state.tool === value ? "" : value;
+      else if (act === "word") state.word = state.word === value ? "" : value;
+      else if (act === "cycle") {
+        state.edit = state.edit === "days" ? "target" : state.edit === "target" ? "effort" : "days";
+      } else if (act === "use") state.used = true;
+    }
+
+    document.getElementById("board").addEventListener("click", (event) => {
+      const hit = event.target.closest("[data-act]");
+      const sheet = event.target.closest("[data-sample]");
+      if (!hit || !sheet || hit.disabled) return;
+      const id = sheet.dataset.sample;
+      apply(apps[id], hit.dataset.act, hit.dataset.value || "");
+      render(id);
+    });
+
+    Object.keys(apps).forEach(render);
+
+    const root = document.documentElement;
+    const themeBtn = document.getElementById("theme");
+    themeBtn.addEventListener("click", () => {
+      const dark = root.getAttribute("data-theme") === "dark";
+      root.setAttribute("data-theme", dark ? "light" : "dark");
+      themeBtn.textContent = dark ? "Dark" : "Light";
+    });
+  </script>
+</body>
+</html>
