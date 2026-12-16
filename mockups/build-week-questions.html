@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Build my week — questions, then the week</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    /* Colors are the app's own: Material 3 ColorScheme.fromSeed(#1E88E5), lib/main.dart. */
+    :root {
+      --bg: #f8f9ff;                 /* surface */
+      --bg-glow-a: #d3e4ff;          /* primaryContainer */
+      --surface: #f2f3fa;            /* surfaceContainerLow (M3 bottom sheet) */
+      --surface-high: #e1e2e8;       /* surfaceContainerHighest */
+      --text: #191c20;               /* onSurface */
+      --muted: #43474e;              /* onSurfaceVariant */
+      --outline: #73777f;            /* outline */
+      --primary: #39608f;            /* primary */
+      --on-primary: #ffffff;         /* onPrimary */
+      --primary-soft: #d3e4ff;       /* primaryContainer */
+      --on-primary-soft: #1d4875;    /* onPrimaryContainer */
+      --tonal: #d7e3f8;              /* secondaryContainer */
+      --on-tonal: #3c4858;           /* onSecondaryContainer */
+      --line: #c3c6cf;               /* outlineVariant */
+      --error: #ba1a1a;              /* error */
+      --shadow: 0 10px 28px rgba(25, 28, 32, 0.08);
+      --phone: #d8dae0;              /* surfaceDim (device frame) */
+    }
+    [data-theme="dark"] {
+      --bg: #111418;
+      --bg-glow-a: #1d4875;
+      --surface: #191c20;
+      --surface-high: #32353a;
+      --text: #e1e2e8;
+      --muted: #c3c6cf;
+      --outline: #8d9199;
+      --primary: #a3c9fe;
+      --on-primary: #00315b;
+      --primary-soft: #1d4875;
+      --on-primary-soft: #d3e4ff;
+      --tonal: #3c4858;
+      --on-tonal: #d7e3f8;
+      --line: #43474e;
+      --error: #ffb4ab;
+      --shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+      --phone: #0c0e13;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Roboto, "Segoe UI", system-ui, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(900px 420px at 8% -10%, var(--bg-glow-a) 0%, transparent 55%),
+        var(--bg);
+      line-height: 1.45;
+    }
+    header.page { max-width: 980px; margin: 0 auto; padding: 28px 24px 8px; }
+    h1 { margin: 0 0 6px; font-size: 28px; letter-spacing: -0.02em; }
+    .lede { margin: 0; max-width: 640px; color: var(--muted); }
+    main {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 12px 24px 48px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+    .phone {
+      width: 400px;
+      max-width: 100%;
+      background: var(--phone);
+      border-radius: 28px;
+      padding: 40px 0 0;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    /* M3 modal bottom sheet: surfaceContainerLow, 28 dp top corners. */
+    .sheet {
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 28px 28px 0 0;
+      height: 720px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .body { flex: 1; overflow: auto; padding: 8px 16px 8px; }
+    /* Drag handle, as in build_weeks_sheet.dart: 36x4, onSurfaceVariant at 40%. */
+    .body::before {
+      content: "";
+      display: block;
+      width: 36px;
+      height: 4px;
+      margin: 0 auto 12px;
+      border-radius: 2px;
+      background: var(--muted);
+      opacity: 0.4;
+    }
+    .dock { display: flex; gap: 8px; padding: 8px 16px 16px; background: var(--surface); }
+    .kicker {
+      margin: 0;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+    }
+    /* titleLarge w900 */
+    .title { margin: 2px 0 4px; font-size: 22px; font-weight: 900; line-height: 28px; }
+    /* bodySmall, onSurfaceVariant, w600 */
+    .hint, .note { margin: 0 0 12px; color: var(--muted); font-size: 12px; font-weight: 600; line-height: 16px; }
+    .progress { display: flex; gap: 6px; margin: 6px 0 16px; }
+    .progress i { flex: 1; height: 4px; border-radius: 2px; background: var(--surface-high); }
+    .progress i.on { background: var(--primary); }
+    .choices { display: grid; gap: 8px; }
+    button { font: inherit; cursor: pointer; color: var(--text); }
+    button:disabled { opacity: 0.38; cursor: default; }
+    /* Question choices follow the app's setting rows: surfaceContainerHighest, 14 dp corners. */
+    button.choice {
+      width: 100%;
+      min-height: 56px;
+      text-align: left;
+      border: 0;
+      border-radius: 14px;
+      background: var(--surface-high);
+      padding: 12px 16px;
+      font-weight: 800;
+      font-size: 16px;
+    }
+    button.choice[aria-pressed="true"] {
+      background: var(--tonal);
+      color: var(--on-tonal);
+      box-shadow: inset 0 0 0 2px var(--primary);
+    }
+    /* M3 buttons: stadium shape, labelLarge 14 / w500. */
+    button.go, button.ghost, button.plan, button.danger {
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.1px;
+      min-height: 40px;
+      padding: 10px 24px;
+    }
+    .dock button.go, .dock button.ghost { flex: 1; }
+    button.go { border: 0; background: var(--primary); color: var(--on-primary); }
+    button.ghost { border: 1px solid var(--outline); background: transparent; color: var(--primary); }
+    .day-list button.go { width: 100%; min-height: 48px; }
+    /* Summary of the answers, tappable: TextButton colors. */
+    button.summary {
+      display: block;
+      width: 100%;
+      margin: 0 0 12px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      text-align: left;
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .strip { display: flex; gap: 4px; }
+    /* Day pill, as _dayButton: 52 high, 16 dp corners. */
+    button.pill {
+      flex: 1;
+      min-width: 0;
+      min-height: 52px;
+      border: 0;
+      border-radius: 16px;
+      background: var(--surface-high);
+      color: var(--muted);
+      padding: 6px 0;
+    }
+    button.pill strong, button.pill em { display: block; font-style: normal; }
+    button.pill strong { font-size: 13px; font-weight: 800; }
+    button.pill em { font-size: 14px; font-weight: 700; line-height: 1; }
+    button.pill.on { background: var(--primary); color: var(--on-primary); }
+    button.pill.focus {
+      background: var(--primary-soft);
+      color: var(--on-primary-soft);
+      box-shadow: inset 0 0 0 2px var(--primary);
+    }
+    button.pill .dot {
+      display: block;
+      width: 5px;
+      height: 5px;
+      margin: 4px auto 0;
+      border-radius: 50%;
+      background: currentColor;
+    }
+    /* bodyMedium w800 */
+    .week-line { margin: 12px 0 4px; font-size: 14px; font-weight: 800; line-height: 20px; }
+    .head-row { display: flex; align-items: flex-start; gap: 8px; }
+    .head-row .week-line { flex: 1; }
+    /* TextButton: primary, labelLarge. */
+    button.link {
+      margin-top: 4px;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--primary);
+      font-size: 14px;
+      font-weight: 500;
+      padding: 8px 12px;
+    }
+    .day-list h3 { margin: 0 0 8px; font-size: 14px; font-weight: 900; }
+    /* Suggested plans: FilledButton.tonal, 48 high; current plan on primaryContainer. */
+    button.plan {
+      display: block;
+      width: 100%;
+      min-height: 48px;
+      margin-bottom: 8px;
+      border: 0;
+      background: var(--tonal);
+      color: var(--on-tonal);
+      text-align: center;
+    }
+    button.plan[aria-pressed="true"] { background: var(--primary-soft); color: var(--on-primary-soft); }
+    /* Remove this day: the app's OutlinedButton, in the error color. */
+    button.danger {
+      width: 100%;
+      min-height: 48px;
+      margin-top: 8px;
+      border: 1px solid var(--error);
+      background: transparent;
+      color: var(--error);
+    }
+  </style>
+</head>
+<body>
+  <header class="page">
+    <h1>Build my week</h1>
+    <p class="lede">A few questions first. Then the week: tap a day to change it, or choose a specific plan. The settings rows are not on this screen.</p>
+  </header>
+  <main>
+    <div class="phone"><div class="sheet" id="light"></div></div>
+    <div class="phone" data-theme="dark"><div class="sheet" id="dark"></div></div>
+  </main>
+  <script>
+    const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+    const DAYS_LONG = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+    const PLANS = {
+      chest: "Chest Machines",
+      core: "Core Holds",
+      tabata: "Tabata Classic",
+      lion: "Lion Roar",
+      lower: "Lower Functional",
+      engine: "Engine",
+    };
+    const BY_TARGET = {
+      full: ["chest", "core", "tabata"],
+      upper: ["chest", "lion", "engine"],
+      chest: ["chest", "tabata", "lion"],
+      back: ["lion", "engine", "tabata"],
+      lower: ["lower", "engine", "tabata"],
+      core: ["core", "tabata", "lower"],
+      cardio: ["engine", "tabata", "core"],
+    };
+    const QUESTIONS = [
+      ["goal", "What do you want from this week?", {
+        fitter: "Get fitter", habit: "Keep the habit", conditioning: "Push conditioning",
+      }],
+      ["focus", "What should the week train?", {
+        full: "Full body", upper: "Upper body", chest: "Chest", back: "Back",
+        lower: "Lower body", core: "Core", cardio: "Cardio",
+      }],
+      ["equipment", "What equipment can you use?", {
+        any: "Any", machines: "Machines", nomachine: "No machines", bodyweight: "Bodyweight",
+      }],
+      ["minutes", "About how long is a session?", { 20: "~20 min", 30: "~30 min", 45: "~45 min" }],
+      ["experience", "How experienced are you?", { newer: "New", regular: "Regular", advanced: "Advanced" }],
+      ["weeks", "How long should this run?", {
+        4: "4 weeks", 8: "8 weeks", 12: "12 weeks", until: "Until I change it",
+      }],
+    ];
+
+    function fresh() {
+      return {
+        step: "ask",
+        q: 0,
+        seenWeek: false,
+        answers: { goal: "fitter", focus: "full", equipment: "any", minutes: "30", experience: "regular", weeks: "8" },
+        days: [],
+        assigned: {},
+        yours: {},
+        openDay: null,
+        picker: false,
+      };
+    }
+
+    function pool(state) {
+      return BY_TARGET[state.answers.focus] || BY_TARGET.full;
+    }
+
+    function suggest(state, day) {
+      const list = pool(state);
+      return list[day % list.length];
+    }
+
+    function showWeek(state) {
+      if (!state.seenWeek) {
+        state.days = [0, 2, 4];
+        state.assigned = {};
+        state.yours = {};
+        state.seenWeek = true;
+      }
+      state.days.forEach((day) => {
+        if (!state.yours[day]) state.assigned[day] = suggest(state, day);
+      });
+      Object.keys(state.assigned).forEach((key) => {
+        const day = Number(key);
+        if (!state.days.includes(day)) {
+          delete state.assigned[day];
+          delete state.yours[day];
+        }
+      });
+      state.step = "week";
+      state.openDay = null;
+      state.picker = false;
+    }
+
+    function summary(state) {
+      const goal = QUESTIONS[0][2][state.answers.goal];
+      const equipment = QUESTIONS[2][2][state.answers.equipment];
+      const minutes = QUESTIONS[3][2][state.answers.minutes];
+      return goal + " · " + equipment + " · " + minutes;
+    }
+
+    function shortName(id) {
+      return PLANS[id].split(" ")[0];
+    }
+
+    function optionsFor(state, day) {
+      const current = state.assigned[day];
+      const out = [];
+      if (current) out.push(current);
+      pool(state).concat(Object.keys(PLANS)).forEach((id) => {
+        if (out.length < 4 && !out.includes(id)) out.push(id);
+      });
+      return out;
+    }
+
+    function weekLine(state) {
+      if (!state.days.length) return "No training days yet.";
+      return state.days.map((day) => DAYS[day] + " " + shortName(state.assigned[day])).join(" · ");
+    }
+
+    function questionsMarkup(state) {
+      const item = QUESTIONS[state.q];
+      const choices = Object.keys(item[2]).map((key) => {
+        const pressed = String(state.answers[item[0]]) === String(key);
+        return '<button type="button" class="choice" data-act="pick" data-value="' + key + '" aria-pressed="' + pressed + '">' + item[2][key] + "</button>";
+      }).join("");
+      const bars = QUESTIONS.map((_, index) => '<i class="' + (index <= state.q ? "on" : "") + '"></i>').join("");
+      const next = state.q === QUESTIONS.length - 1 ? "Show my week" : "Next";
+      return '<div class="body"><p class="kicker">' + (state.q + 1) + " of " + QUESTIONS.length + '</p><div class="progress">' + bars + '</div><h2 class="title">' + item[1] + '</h2><div class="choices">' + choices + "</div></div>" +
+        '<div class="dock"><button type="button" class="ghost" data-act="back"' + (state.q === 0 ? " disabled" : "") + '>Back</button><button type="button" class="go" data-act="next">' + next + "</button></div>";
+    }
+
+    function pickerMarkup() {
+      const rows = Object.keys(PLANS).map((id) => '<button type="button" class="plan" data-act="pin" data-value="' + id + '">' + PLANS[id] + "</button>").join("");
+      return '<div class="body"><button type="button" class="link" data-act="close-picker">Back</button><h2 class="title">Choose a plan</h2><p class="hint">This plan stays on the day, even if you change the answers.</p>' + rows + "</div>";
+    }
+
+    function weekMarkup(state) {
+      if (state.picker && state.openDay != null) return pickerMarkup();
+      const pills = DAYS.map((label, day) => {
+        const on = state.days.includes(day);
+        const focus = state.openDay === day ? " focus" : "";
+        const mark = on && state.yours[day] ? '<i class="dot"></i>' : "";
+        return '<button type="button" class="pill' + (on ? " on" : "") + focus + '" data-act="day" data-value="' + day + '"><strong>' + label + "</strong><em>" + (on ? "" : "+") + "</em>" + mark + "</button>";
+      }).join("");
+      let dayList = "";
+      if (state.openDay != null && state.days.includes(state.openDay)) {
+        const day = state.openDay;
+        const plans = optionsFor(state, day).map((id) => {
+          const pressed = state.assigned[day] === id;
+          return '<button type="button" class="plan" data-act="use" data-value="' + id + '" aria-pressed="' + pressed + '">' + PLANS[id] + "</button>";
+        }).join("");
+        dayList = '<div class="day-list"><h3>Change ' + DAYS_LONG[day] + "</h3>" + plans +
+          '<button type="button" class="go" data-act="open-picker">Choose a plan</button>' +
+          '<button type="button" class="danger" data-act="remove">Remove this day</button></div>';
+      }
+      const reset = state.days.length ? '<button type="button" class="link" data-act="reset">Reset</button>' : "";
+      return '<div class="body"><h2 class="title">Build my week</h2><button type="button" class="summary" data-act="edit">' + summary(state) + '</button><div class="strip">' + pills + '</div><div class="head-row"><p class="week-line">' + weekLine(state) + "</p>" + reset + '</div><p class="note">Tap + to add a day. Tap a training day to change it.</p>' + dayList + '</div><div class="dock"><button type="button" class="go" data-act="save"' + (state.days.length ? "" : " disabled") + ">Use this week</button></div>";
+    }
+
+    function render(root, state) {
+      root.innerHTML = state.step === "ask" ? questionsMarkup(state) : weekMarkup(state);
+    }
+
+    function mount(root) {
+      const state = fresh();
+      root.addEventListener("click", (event) => {
+        const button = event.target.closest("button");
+        if (!button || button.disabled) return;
+        const act = button.dataset.act;
+        if (act === "pick") {
+          const key = QUESTIONS[state.q][0];
+          state.answers[key] = button.dataset.value;
+        } else if (act === "back") {
+          if (state.q > 0) state.q -= 1;
+        } else if (act === "next") {
+          if (state.q < QUESTIONS.length - 1) state.q += 1;
+          else showWeek(state);
+        } else if (act === "edit") {
+          state.step = "ask";
+          state.q = 0;
+          state.openDay = null;
+          state.picker = false;
+        } else if (act === "day") {
+          const day = Number(button.dataset.value);
+          state.picker = false;
+          if (!state.days.includes(day)) {
+            state.days.push(day);
+            state.days.sort((a, b) => a - b);
+            state.assigned[day] = suggest(state, day);
+            delete state.yours[day];
+            state.openDay = day;
+          } else {
+            state.openDay = state.openDay === day ? null : day;
+          }
+        } else if (act === "use") {
+          state.assigned[state.openDay] = button.dataset.value;
+          state.yours[state.openDay] = true;
+          state.openDay = null;
+        } else if (act === "open-picker") {
+          state.picker = true;
+        } else if (act === "close-picker") {
+          state.picker = false;
+        } else if (act === "pin") {
+          state.assigned[state.openDay] = button.dataset.value;
+          state.yours[state.openDay] = true;
+          state.picker = false;
+          state.openDay = null;
+        } else if (act === "remove") {
+          const day = state.openDay;
+          state.days = state.days.filter((item) => item !== day);
+          delete state.assigned[day];
+          delete state.yours[day];
+          state.openDay = null;
+        } else if (act === "reset") {
+          state.days = [];
+          state.assigned = {};
+          state.yours = {};
+          state.openDay = null;
+          state.picker = false;
+        } else if (act === "save") {
+          button.textContent = "Saved";
+          return;
+        }
+        render(root, state);
+      });
+      render(root, state);
+    }
+
+    mount(document.getElementById("light"));
+    mount(document.getElementById("dark"));
+  </script>
+</body>
+</html>
